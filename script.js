@@ -110,11 +110,17 @@
     var zone = box.querySelector('.zone-table');
     zone.innerHTML = html;
     zone.querySelectorAll('table').forEach(function (t) { t.removeAttribute('id'); });
+    /* les cases cochées (TRUE) s'affichent avec une croix, comme dans le tableau Excel */
+    zone.querySelectorAll('td').forEach(function (td) {
+      var t = td.textContent.trim().toUpperCase();
+      if (t === 'TRUE' || t === 'VRAI') { td.textContent = 'X'; td.classList.add('coche'); }
+      else if (t === 'FALSE' || t === 'FAUX') { td.textContent = ''; }
+    });
   }
   function chargerTableau() {
     var box = document.getElementById('tableau-e5');
     if (!box) return;
-    function vide(msg) { box.innerHTML = '<p class="vide">' + msg + '</p>'; }
+    function vide(msg) { if (box.querySelector('.table-statique')) return; box.innerHTML = '<p class="vide">' + msg + '</p>'; }
     if (!window.XLSX) { vide('Le tableau sera affiché ici. Utilise le bouton de téléchargement ci-dessus.'); return; }
     fetch(box.getAttribute('data-src')).then(function (r) {
       if (!r.ok) throw new Error('absent');
