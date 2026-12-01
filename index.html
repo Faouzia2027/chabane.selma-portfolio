@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="nuit">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selma CHABANE — Portfolio BTS SIO SISR</title>
+<meta name="description" content="Portfolio de Selma Chabane, étudiante en BTS SIO option SISR à H3 Hitema, en alternance chez Dubernard : projets, épreuves, veille et certifications.">
+<meta name="theme-color" content="#0b0a1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){var h=document.documentElement;h.classList.add('js');
+var calme=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var vu=false;try{vu=sessionStorage.getItem('introVu')==='1'}catch(e){}
+if(!calme&&!vu&&location.hash===''){h.classList.add('intro-on');}else{h.classList.add('hero-go');}
+/* sécurité : si effets.js ne se charge pas, on ne bloque jamais la page */
+window.__fs=setTimeout(function(){h.classList.remove('intro-on');h.classList.add('hero-go');},9000);})();
+</script>
+</head>
+<body>
+
+<!-- ÉCRAN D'INTRO (compteur puis bouton Entrer). Affiché une seule fois par visite. -->
+<div id="intro" role="dialog" aria-modal="true" aria-label="Chargement du portfolio">
+  <div class="intro-in">
+    <p class="intro-nom">Selma CHABANE</p>
+    <p class="intro-msg" id="intro-msg" aria-live="polite">Démarrage du serveur…</p>
+    <p class="intro-pct" aria-hidden="true"><span id="intro-pct">0</span>%</p>
+    <div class="intro-bar" aria-hidden="true"><i id="intro-fill"></i></div>
+    <button type="button" class="btn intro-go" id="intro-go" hidden>Entrer</button>
+    <button type="button" class="intro-skip" id="intro-skip">Passer</button>
+  </div>
+</div>
+
+<!-- =====================================================================
+     COMMENT REMPLIR CE SITE
+     1. Cherche "À COMPLÉTER" (Ctrl+F) : chaque zone jaune hachurée est à remplacer.
+     2. Les images vont dans le dossier image/, les fichiers à télécharger dans document/.
+     3. Détails complets : voir LISEZ-MOI.txt
+     ===================================================================== -->
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#accueil">Selma Chabane</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="Navigation principale">
+      <ul id="menu" class="menu">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#entreprise">Entreprise</a></li>
+        <li><a href="#epreuves">Épreuves</a></li>
+        <li><a href="#ateliers">Ateliers pro</a></li>
+        <!-- <li><a href="#veille">Veille</a></li> -->
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ ACCUEIL ============================ -->
+<section class="hero" id="accueil">
+  <canvas id="particules" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="hero-over ha" style="--d:100">Portfolio</p>
+      <h1>Selma<br>CHABANE</h1>
+      <p class="tag ha" style="--d:700">BTS SIO · option SISR</p>
+      <!-- TEXTE QUI SE TAPE : modifie les phrases (séparées par |) dans data-phrases -->
+      <p class="hero-typed ha" style="--d:850">
+        <span class="sr-only">Étudiante en BTS SIO option SISR, en alternance chez Dubernard.</span>
+        <span class="typed" id="typed" aria-hidden="true" data-phrases="Étudiante en BTS SIO option SISR|En alternance chez Dubernard|Intéressée par la cybersécurité">Étudiante en BTS SIO option SISR</span>
+      </p>
+      <p class="hero-lead ha" style="--d:1000">
+        Étudiante en BTS SIO option SISR, en alternance chez Dubernard, je me forme à l’administration des systèmes, des réseaux et à la cybersécurité.
+      </p>
+      <div class="hero-cta ha" style="--d:1150">
+        <a class="btn" href="document/CV-Selma-Chabane.pdf" data-file download>Télécharger mon CV</a>
+        <a class="btn ghost" href="#ateliers">Voir mes projets</a>
+      </div>
+    </div>
+
+    <aside class="hero-panel ha" style="--d:600" aria-label="En bref">
+      <dl>
+        <div><dt>Formation</dt><dd>BTS SIO option SISR</dd></div>
+        <div><dt>École</dt><dd>H3 Hitema, Paris</dd></div>
+        <div><dt>Entreprise</dt><dd>Dubernard (stage et alternance)</dd></div>
+        <div><dt>Mon rôle</dt><dd>Support technicienne informatique</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- RUBAN QUI DÉFILE : modifie les mots-clés (un <span> par mot) -->
+<div class="ruban" aria-hidden="true"><div class="ruban-in">
+  <span>Support informatique</span><span>Réseaux</span><span>Windows Server</span><span>Linux</span><span>Active Directory</span><span>GLPI</span><span>VLAN</span><span>DNS</span><span>Cybersécurité</span><span>SecNumAcadémie</span>
+</div></div>
+
+<section class="section alt sec-accueil" id="presentation">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Accueil</p>
+      <h2>Qui suis-je ?</h2>
+    </header>
+
+    <div class="grid g3">
+      <article class="card accent reveal">
+        <h3>Présentation</h3>
+        <p>Je m’appelle Selma, j’ai 20 ans et je prépare un BTS SIO option SISR à H3 Hitema, en alternance chez Dubernard.</p>
+        <p>Après un baccalauréat scientifique et une première année de licence en informatique (développement web) à l’USTHB, à Alger, j’ai choisi, en raison de l’essor de l’IA, de me spécialiser dans les systèmes et les réseaux.</p>
+        <p>J’aime comprendre comment fonctionne une infrastructure et la protéger, ce qui m’a menée vers la cybersécurité.</p>
+      </article>
+
+      <article class="card accent reveal">
+        <h3>Le BTS SIO, option SISR</h3>
+        <p>Le BTS Services informatiques aux organisations (SIO) se prépare en deux ans. L'option SISR, « Solutions d'infrastructure, systèmes et réseaux », forme à installer, administrer et sécuriser les infrastructures, les systèmes et les réseaux d'une organisation, et à assurer le support des utilisateurs.</p>
+        <p>Je le prépare à H3 Hitema, en alternance chez Dubernard.</p>
+      </article>
+
+      <article class="card accent reveal">
+        <h3>Mon école</h3>
+        <a href="https://www.h3hitema.fr/" target="_blank" rel="noopener" aria-label="Site de H3 Hitema (nouvel onglet)">
+          <figure class="photo logo" data-label="Logo H3 Hitema">
+            <img src="image/logo-hitema.png" alt="Logo de H3 Hitema">
+          </figure>
+        </a>
+        <p><strong><a href="https://www.h3hitema.fr/" target="_blank" rel="noopener">H3 Hitema</a></strong>, école d'informatique à Paris.</p>
+        <p>Je suis en alternance à raison de 3 jours en entreprise et 2 jours à l’école par semaine.</p>
+      </article>
+    </div>
+
+    <h3 class="subhead reveal">Mon parcours</h3>
+    <ol class="timeline">
+      <li class="reveal">
+        <figure class="photo mini" data-label="Dubernard"><img src="image/logo-dubernard.png" alt=""></figure>
+        <div>
+          <h4>Alternance chez Dubernard</h4>
+          <p>BTS SIO option SISR</p>
+          <p class="when">3 septembre 2026 – 31 août 2027</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <figure class="photo mini" data-label="Dubernard"><img src="image/logo-dubernard.png" alt=""></figure>
+        <div>
+          <h4>Stage chez Dubernard</h4>
+          <p>Bezons</p>
+          <p class="when">30 mars 2026 – 13 mai 2026</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <figure class="photo mini" data-label="H3"><img src="image/logo-hitema.png" alt=""></figure>
+        <div>
+          <h4>BTS SIO option SISR</h4>
+          <p>H3 Hitema, Paris</p>
+          <p class="when">2025 – 2027</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <figure class="photo mini" data-label="USTHB"><img src="image/logo-usthb.png" alt=""></figure>
+        <div>
+          <h4>Licence 1 en informatique</h4>
+          <p>Université des Sciences et de la Technologie Houari Boumediene (USTHB), Alger</p>
+          <p class="when">2024 – 2025</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <figure class="photo mini" data-label="Lycée"><img src="image/logo-lycee.png" alt=""></figure>
+        <div>
+          <h4>Baccalauréat scientifique</h4>
+          <p>Lycée Dahmani Mohamed, Tizi Ouzou</p>
+          <p class="when">2023 – 2024 · Mention Très Bien (16,67)</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ ENTREPRISE ============================ -->
+<section class="section sec-entreprise" id="entreprise">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Mon entreprise</p>
+      <h2>Dubernard</h2>
+      <p class="lead">Mon stage et mon alternance se déroulent dans la même entreprise : Dubernard, spécialiste des matériels et services de sécurité incendie.</p>
+    </header>
+
+    <div class="grid g2">
+      <article class="card accent reveal">
+        <figure class="photo logo" data-label="Logo Dubernard">
+          <img src="image/logo-dubernard.png" alt="Logo de Dubernard">
+        </figure>
+        <h3>L'entreprise en bref</h3>
+        <ul class="facts">
+          <li><strong>Activité :</strong> matériels et services de protection incendie certifiés, des prestations sur mesure pour chaque client.</li>
+          <li><strong>Histoire :</strong> entreprise familiale créée en 1934, aujourd'hui à sa cinquième génération.</li>
+          <li><strong>Clients :</strong> établissements recevant du public, multi-technique et facility managers, PME, ETI et grands groupes, syndics de copropriété, collectivités territoriales.</li>
+          <li><strong>Lieu de mon stage et de mon alternance :</strong> Bezons.</li>
+          <li><strong>Mon service :</strong> le service informatique.</li>
+        </ul>
+        <p class="src">Source : <a href="https://www.dubernard.fr/" target="_blank" rel="noopener">dubernard.fr</a></p>
+      </article>
+
+      <article class="card accent reveal">
+        <h3>Ce que fait Dubernard</h3>
+        <h4 class="mini-title">Produits</h4>
+        <ul class="chips">
+          <li>Extincteurs</li><li>Plans de sécurité incendie</li><li>Éclairages de sécurité (BAES)</li>
+          <li>Alarme incendie</li><li>Désenfumage</li><li>Hydraulique d'incendie</li><li>Extinction automatique</li><li>Accessoires de sécurité</li><li>Systèmes fixes</li>
+        </ul>
+        <h4 class="mini-title">Services</h4>
+        <ul class="chips">
+          <li>Diagnostic et audit</li><li>Installation</li><li>Maintenance</li>
+        </ul>
+        <h4 class="mini-title">Formations</h4>
+        <ul class="chips">
+          <li>Incendie</li><li>Évacuation</li><li>SST</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><strong data-count="90" data-suffix="+">90+</strong><span>ans d'expérience (depuis 1934)</span></div>
+      <div class="stat"><strong data-count="5">5</strong><span>générations à la tête de l'entreprise</span></div>
+      <div class="stat"><strong data-count="9">9</strong><span>familles de produits</span></div>
+      <div class="stat"><strong data-count="3">3</strong><span>types de formations</span></div>
+    </div>
+    <p class="src">Chiffres : <a href="https://www.dubernard.fr/" target="_blank" rel="noopener">dubernard.fr</a></p>
+
+    <h3 class="subhead reveal">Mon rôle et mes missions</h3>
+    <div class="grid g2">
+      <article class="card reveal">
+        <h4>En alternance</h4>
+        <p><strong>Poste :</strong> Support technicienne informatique</p>
+        <ul class="list">
+          <li>Assister les utilisateurs en cas de panne ou de question (matériel, logiciels, messagerie).</li>
+          <li>Installer et configurer des postes de travail.</li>
+          <li>Veiller à la sécurité des appareils : chiffrement, mots de passe, antivirus et mises à jour.</li>
+          <li>Gérer le projet RGPD de l’entreprise.</li>
+          <li>Rédiger de petits rapports et des instructions pour guider les utilisateurs.</li>
+        </ul>
+      </article>
+      <article class="card reveal">
+        <h4>En stage (30 mars – 13 mai 2026)</h4>
+        <ul class="list">
+          <li>Suivre mon tuteur au quotidien pour observer et apprendre son travail.</li>
+          <li>Rédiger des instructions pour guider les utilisateurs.</li>
+          <li>Assurer l’assistance à distance avec TeamViewer.</li>
+          <li>Découvrir le monde de l’entreprise.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="subhead reveal">Preuves de mon stage</h3>
+    <article class="card accent reveal preuves" id="preuves-stage">
+      <p>Des documents, des captures et des vidéos qui montrent ce que j'ai réalisé pendant mon stage chez Dubernard (30 mars – 13 mai 2026). Clique sur une capture pour l'agrandir.</p>
+
+      <h4>Documents</h4>
+      <div class="preuves-docs">
+        <a class="btn" href="document/preuves-stage/preuve-composants-pc.pdf" data-file download>Résumé : les composants d'un PC (PDF)</a>
+        <a class="btn" href="document/preuves-stage/preuve-carte-mentale-sharepoint-onedrive.pdf" data-file download>Carte mentale SharePoint et OneDrive (PDF)</a>
+        <a class="btn" href="document/preuves-stage/preuve-certifications-cybersecurite.pdf" data-file download>Les certifications cybersécurité (PDF)</a>
+      </div>
+
+      <h4>Captures</h4>
+      <!-- Une capture = un bloc <div class="preuve-item">. Copie-colle un bloc pour en ajouter. -->
+      <div class="captures">
+        <div class="preuve-item">
+          <figure class="photo preuve" data-label="Capture (image/preuves-stage/stage-1-procedures-onedrive.png)"><img src="image/preuves-stage/stage-1-procedures-onedrive.png" alt="Dossiers de procédures sur OneDrive : envoyer et partager un document, ouverture de fichiers en ligne, ouvrir et éditer une copie"></figure>
+          <p class="legende">Mes dossiers de procédures sur OneDrive</p>
+        </div>
+        <div class="preuve-item">
+          <figure class="photo preuve" data-label="Capture (image/preuves-stage/stage-2-documents-onedrive.png)"><img src="image/preuves-stage/stage-2-documents-onedrive.png" alt="Mes documents de stage sur OneDrive : fiches, résumés, carte mentale, RGPD"></figure>
+          <p class="legende">Mes documents de stage sur OneDrive</p>
+        </div>
+        <div class="preuve-item">
+          <figure class="photo preuve" data-label="Capture (image/preuves-stage/stage-3-sharepoint-guide.png)"><img src="image/preuves-stage/stage-3-sharepoint-guide.png" alt="Dossier Guide et Documentation sur SharePoint : BitLocker, conformité RGPD et NIS2, guides vidéo, instructions"></figure>
+          <p class="legende">Le dossier « Guide et Documentation » sur SharePoint</p>
+        </div>
+      </div>
+
+      <h4>Vidéos</h4>
+      <!-- VIDÉOS : dépose ton fichier .mp4 dans le dossier video/ et change le nom ci-dessous.
+           Une vidéo = un bloc <div class="preuve-item">. Copie-colle un bloc pour en ajouter. -->
+      <div class="captures videos">
+        <div class="preuve-item">
+          <figure class="photo preuve video" data-label="Vidéo 1 (video/video-1.mp4)"><video controls preload="metadata" playsinline src="video/video-1.mp4"></video></figure>
+          <p class="legende">Comment télécharger et modifier un fichier sur SharePoint</p>
+        </div>
+        <div class="preuve-item">
+          <figure class="photo preuve video" data-label="Vidéo 2 (video/video-2.mp4)"><video controls preload="metadata" playsinline src="video/video-2.mp4"></video></figure>
+          <p class="legende">Ouverture des fichiers en ligne</p>
+        </div>
+        <div class="preuve-item">
+          <figure class="photo preuve video" data-label="Vidéo 3 (video/video-3.mp4)"><video controls preload="metadata" playsinline src="video/video-3.mp4"></video></figure>
+          <p class="legende">Envoyer et partager un document depuis Word, Excel ou Outlook/Teams</p>
+        </div>
+      </div>
+    </article>
+
+    <h3 class="subhead reveal">Preuves de mon alternance</h3>
+    <article class="card accent reveal preuves" id="preuves-alternance">
+      <p>Des documents et des captures de ce que je réalise en alternance chez Dubernard (depuis septembre 2026). Les noms de mes collègues sont masqués. Clique sur une capture pour l'agrandir.</p>
+
+      <h4>Documents</h4>
+      <div class="preuves-docs">
+        <a class="btn" href="document/preuves-alternance/guide-bonnes-pratiques-boite-mail.pdf" data-file download>Guide : bien gérer sa boîte mail (PDF)</a>
+        <a class="btn" href="document/preuves-alternance/rapport-analyse-audience-sharepoint.pdf" data-file download>Rapport d'analyse d'audience SharePoint (PDF)</a>
+      </div>
+
+      <h4>Captures</h4>
+      <div class="captures">
+        <div class="preuve-item">
+          <figure class="photo preuve" data-label="Capture (image/preuves-alternance/alt-1-documents-rediges.png)"><img src="image/preuves-alternance/alt-1-documents-rediges.png" alt="Dossier Documents rédigés sur OneDrive"></figure>
+          <p class="legende">Mes documents rédigés sur OneDrive (guides, instructions, rapport)</p>
+        </div>
+        <div class="preuve-item">
+          <figure class="photo preuve" data-label="Capture (image/preuves-alternance/alt-3-sharepoint-selma.png)"><img src="image/preuves-alternance/alt-3-sharepoint-selma.png" alt="Mon dossier Selma sur SharePoint"></figure>
+          <p class="legende">Mon dossier de travail sur SharePoint</p>
+        </div>
+        <div class="preuve-item">
+          <figure class="photo preuve" data-label="Capture (image/preuves-alternance/alt-4-guides-instructions.png)"><img src="image/preuves-alternance/alt-4-guides-instructions.png" alt="Dossier Les instructions - Guide sur SharePoint"></figure>
+          <p class="legende">Les instructions et guides, avec leur état (à réviser, à valider, modèle)</p>
+        </div>
+        <div class="preuve-item">
+          <figure class="photo preuve" data-label="Capture (image/preuves-alternance/alt-2-suivi-bitlocker.png)"><img src="image/preuves-alternance/alt-2-suivi-bitlocker.png" alt="Tableau Excel de suivi des mises à jour et de BitLocker"></figure>
+          <p class="legende">Suivi des mises à jour et du chiffrement BitLocker du parc (Excel, noms masqués)</p>
+        </div>
+        <div class="preuve-item">
+          <figure class="photo preuve" data-label="Capture (image/preuves-alternance/alt-7-mail-bitlocker.png)"><img src="image/preuves-alternance/alt-7-mail-bitlocker.png" alt="Mail de demande : états des mises à jour et du chiffrement BitLocker"></figure>
+          <p class="legende">La demande reçue : traiter les appareils concernés par BitLocker et les mises à jour</p>
+        </div>
+        <div class="preuve-item">
+          <figure class="photo preuve" data-label="Capture (image/preuves-alternance/alt-5-mail-guide-mail.png)"><img src="image/preuves-alternance/alt-5-mail-guide-mail.png" alt="Mail d'envoi du guide sur la boîte mail"></figure>
+          <p class="legende">J'envoie le guide « bonnes pratiques de la boîte mail » aux utilisateurs</p>
+        </div>
+        <div class="preuve-item">
+          <figure class="photo preuve" data-label="Capture (image/preuves-alternance/alt-6-mail-qcm.png)"><img src="image/preuves-alternance/alt-6-mail-qcm.png" alt="Mail d'envoi du QCM de cybersécurité"></figure>
+          <p class="legende">J'envoie le QCM de diagnostic cybersécurité aux salariés</p>
+        </div>
+        <div class="preuve-item">
+          <figure class="photo preuve" data-label="Capture (image/preuves-alternance/alt-8-mail-rapport.png)"><img src="image/preuves-alternance/alt-8-mail-rapport.png" alt="Mail d'envoi du rapport d'analyse d'audience SharePoint"></figure>
+          <p class="legende">J'envoie mon rapport d'analyse d'audience SharePoint</p>
+        </div>
+      </div>
+    </article>
+
+    <h3 class="subhead reveal">Organigramme</h3>
+    <figure class="photo wide reveal" data-label="Organigramme de l'entreprise (image/organigramme-dubernard.png)">
+      <img src="image/organigramme-dubernard.png" alt="Organigramme de l'entreprise Dubernard">
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ ÉPREUVES ============================ -->
+<section class="section alt sec-epreuves" id="epreuves">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Épreuves</p>
+      <h2>Mes épreuves E5 et E6</h2>
+    </header>
+
+    <article class="card accent reveal">
+      <div class="card-head">
+        <div>
+          <h3>E5 · Tableau de synthèse</h3>
+          <p>Le tableau récapitule mes réalisations professionnelles et les compétences qu'elles démontrent.</p>
+        </div>
+        <a class="btn" href="document/Epreuve-E5-Tableau_de_synthese.xlsx" data-file download>Télécharger (.xlsx)</a>
+      </div>
+      <div id="tableau-e5" class="tableau" data-src="document/Epreuve-E5-Tableau_de_synthese.xlsx">
+        <p class="vide">Chargement du tableau…</p>
+      </div>
+      <p class="note">Affichage simplifié : le fichier téléchargeable garde sa mise en forme d'origine.</p>
+    </article>
+
+    <h3 class="subhead reveal">E6 · Fiches de situation</h3>
+    <div class="grid g2">
+      <article class="card accent reveal">
+        <p class="eyebrow">Fiche de situation 1</p>
+        <h3>Réseau</h3>
+        <p class="todo block">À COMPLÉTER : résumé de la situation (contexte, travail réalisé, résultat).</p>
+        <a class="btn" href="document/E6-fiche-situation-1-reseau.pdf" data-file download>Télécharger la fiche (PDF)</a>
+      </article>
+      <article class="card accent reveal">
+        <p class="eyebrow">Fiche de situation 2</p>
+        <h3>Système</h3>
+        <p class="todo block">À COMPLÉTER : résumé de la situation (contexte, travail réalisé, résultat).</p>
+        <a class="btn" href="document/E6-fiche-situation-2-systeme.pdf" data-file download>Télécharger la fiche (PDF)</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ATELIERS PRO ============================ -->
+<section class="section sec-ateliers" id="ateliers">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Ateliers professionnels</p>
+      <h2>Mes projets</h2>
+      <p class="lead">Mes réalisations en entreprise (stage, alternance) et mes projets personnels. Clique sur un projet pour voir le détail.</p>
+    </header>
+
+    <div class="filtres reveal" role="group" aria-label="Filtrer les projets">
+      <button type="button" class="filtre on" data-filtre="tous">Tous</button>
+      <button type="button" class="filtre" data-filtre="pro">Professionnels</button>
+      <button type="button" class="filtre" data-filtre="perso">Personnels</button>
+    </div>
+
+    <div class="projets">
+
+      <!-- ============ MODÈLE DE PROJET (copie ce bloc pour en ajouter un) ============
+           data-type="pro" ou "perso"
+           1. Change le numéro (A1, A2…), le titre, le résumé
+           2. Remplis Contexte / Outils / Ce que j'ai fait / Résultat
+           3. Mets tes captures dans image/projets/projet-X/ et change les noms
+           4. Mets la documentation PDF dans document/ et change le nom du lien
+           ============================================================================ -->
+
+      <article class="projet reveal" data-type="pro">
+        <details>
+          <summary>
+            <span class="ref">A1</span>
+            <span class="titre">
+              <strong>Projet RGPD</strong>
+              <small>Mise en conformité de l’entreprise avec le RGPD : protection et gestion des données personnelles, sécurisation des appareils et sensibilisation des utilisateurs.</small>
+            </span>
+            <span class="badge pro">Professionnel</span>
+          </summary>
+          <div class="projet-corps">
+            <div class="cols">
+              <div>
+                <h4>Contexte</h4>
+                <p>Mettre l’entreprise en conformité avec le RGPD (règlement général sur la protection des données). Projet en cours, réalisé dans le cadre de mon alternance chez Dubernard.</p>
+                <h4>Outils utilisés</h4>
+                <ul class="chips"><li>Documents de l’ANSSI</li><li>Documents de la CNIL</li><li>Texte du RGPD</li></ul>
+              </div>
+              <div>
+                <h4>Ce que j'ai fait</h4>
+                <ul class="list"><li>Création d’un guide pratique RGPD (présentation) et d’un guide de mise en conformité RGPD et NIS2, avec une carte mentale.</li><li>Plan de mise en conformité en 8 étapes, avec les documents et preuves à produire.</li><li>Étape en cours : cartographier les traitements de données personnelles (fichier de cartographie et registre, entretiens avec les responsables de service).</li></ul>
+                <h4>Résultat</h4>
+                <p>Projet en cours : le résultat sera ajouté à la fin du projet.</p>
+              </div>
+            </div>
+            <h4>Documents</h4>
+            <div class="preuves-docs">
+              <a class="btn" href="document/projet-1/guide-pratique-rgpd-dubernard.pdf" data-file download>Guide pratique RGPD Dubernard (PDF)</a>
+              <a class="btn" href="document/projet-1/guide-conformite-rgpd-nis2.pdf" data-file download>Guide de mise en conformité RGPD et NIS2 (PDF)</a>
+              <a class="btn" href="document/projet-1/plan-mise-en-conformite-rgpd.pdf" data-file download>Plan de mise en conformité en 8 étapes (PDF)</a>
+              <a class="btn" href="document/projet-1/cartographie-registre-rgpd.xlsx" data-file download>Classeur Cartographie et Registre RGPD (Excel, vierge)</a>
+            </div>
+            <h4>Captures et schémas</h4>
+            <div class="captures">
+              <div class="preuve-item">
+                <figure class="photo preuve" data-label="Capture (image/projets/projet-1/rgpd-7-carte-mentale.jpg)"><img src="image/projets/projet-1/rgpd-7-carte-mentale.jpg" alt="Carte mentale Conformité RGPD et NIS2"></figure>
+                <p class="legende">Ma carte mentale « Conformité RGPD et NIS2 »</p>
+              </div>
+              <div class="preuve-item">
+                <figure class="photo preuve" data-label="Capture (image/projets/projet-1/rgpd-4-sharepoint-conformite.png)"><img src="image/projets/projet-1/rgpd-4-sharepoint-conformite.png" alt="Dossier Conformité RGPD et NIS2 sur SharePoint"></figure>
+                <p class="legende">Le guide publié sur SharePoint</p>
+              </div>
+              <div class="preuve-item">
+                <figure class="photo preuve" data-label="Capture (image/projets/projet-1/rgpd-2-projet-rgpd.png)"><img src="image/projets/projet-1/rgpd-2-projet-rgpd.png" alt="Dossier Projet RGPD : cartographie, questions, notes"></figure>
+                <p class="legende">Mon dossier de travail : cartographie, registre, questions</p>
+              </div>
+              <div class="preuve-item">
+                <figure class="photo preuve" data-label="Capture (image/projets/projet-1/rgpd-3-documents-utiles.png)"><img src="image/projets/projet-1/rgpd-3-documents-utiles.png" alt="Documents utiles pour le projet RGPD"></figure>
+                <p class="legende">Les documents utiles : registres, durées de conservation, prestataires…</p>
+              </div>
+              <div class="preuve-item">
+                <figure class="photo preuve" data-label="Capture (image/projets/projet-1/rgpd-1-dossiers.png)"><img src="image/projets/projet-1/rgpd-1-dossiers.png" alt="Guide pratique RGPD et guide de mise en conformité"></figure>
+                <p class="legende">Mes guides RGPD créés</p>
+              </div>
+              <div class="preuve-item">
+                <figure class="photo preuve" data-label="Capture (image/projets/projet-1/rgpd-5-mail-presentation.png)"><img src="image/projets/projet-1/rgpd-5-mail-presentation.png" alt="Mail : acteurs du RGPD avec un exemple chez Dubernard"></figure>
+                <p class="legende">Mail après ma présentation : les acteurs du RGPD, avec un exemple chez Dubernard</p>
+              </div>
+              <div class="preuve-item">
+                <figure class="photo preuve" data-label="Capture (image/projets/projet-1/rgpd-6-mail-cartographie.png)"><img src="image/projets/projet-1/rgpd-6-mail-cartographie.png" alt="Mail : partage du fichier de cartographie et demande d'entretiens"></figure>
+                <p class="legende">Je demande des entretiens aux responsables de service pour compléter la cartographie</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- PROJETS A2 ET A3 : emplacements vides, à remplir quand tu auras d'autres projets.
+           Si tu n'en veux pas, supprime le bloc <article> en entier. -->
+      <article class="projet reveal" data-type="pro">
+        <details>
+          <summary>
+            <span class="ref">A2</span>
+            <span class="titre">
+              <strong><span class="todo">À COMPLÉTER : titre du projet 2</span></strong>
+              <small><span class="todo">résumé en une phrase</span></small>
+            </span>
+            <span class="badge pro">Professionnel</span>
+          </summary>
+          <div class="projet-corps">
+            <div class="cols">
+              <div>
+                <h4>Contexte</h4>
+                <p class="todo block">À COMPLÉTER : pourquoi ce projet, pour qui, quel besoin ?</p>
+                <h4>Outils utilisés</h4>
+                <ul class="chips"><li><span class="todo">outil 1</span></li><li><span class="todo">outil 2</span></li></ul>
+              </div>
+              <div>
+                <h4>Ce que j'ai fait</h4>
+                <ul class="list"><li><span class="todo">étape 1</span></li><li><span class="todo">étape 2</span></li><li><span class="todo">étape 3</span></li></ul>
+                <h4>Résultat</h4>
+                <p class="todo block">À COMPLÉTER : ce que le projet a apporté.</p>
+              </div>
+            </div>
+            <h4>Captures et schémas</h4>
+            <div class="captures">
+              <figure class="photo" data-label="Capture 1"><img src="image/projets/projet-2/capture-1.png" alt="Capture d'écran 1 du projet A2"></figure>
+              <figure class="photo" data-label="Capture 2"><img src="image/projets/projet-2/capture-2.png" alt="Capture d'écran 2 du projet A2"></figure>
+              <figure class="photo" data-label="Schéma"><img src="image/projets/projet-2/schema.png" alt="Schéma du projet A2"></figure>
+            </div>
+            <a class="btn" href="document/projet-2-documentation.pdf" data-file download>Télécharger la documentation (PDF)</a>
+          </div>
+        </details>
+      </article>
+
+      <article class="projet reveal" data-type="perso">
+        <details>
+          <summary>
+            <span class="ref">A3</span>
+            <span class="titre">
+              <strong>Une Vie Une Histoire</strong>
+              <small>Site web où chacun peut raconter son histoire de façon anonyme : sans nom, sans e-mail, sans compte.</small>
+            </span>
+            <span class="badge perso">Personnel</span>
+          </summary>
+          <div class="projet-corps">
+            <div class="cols">
+              <div>
+                <h4>Contexte</h4>
+                <p>J’ai créé un espace anonyme pour permettre à chacun de raconter son histoire. Les visiteurs n’ont à donner ni nom, ni prénom, ni adresse e-mail, ni créer de compte : leur vie privée est protégée dès la conception du site.</p>
+                <h4>Outils utilisés</h4>
+                <ul class="chips"><li>Netlify (hébergement)</li><li>Google Apps Script (espace privé)</li></ul>
+              </div>
+              <div>
+                <h4>Ce que j'ai fait</h4>
+                <ul class="list"><li>Création et mise en ligne du site, accessible en français, en anglais et en arabe.</li><li>Un mur où les histoires peuvent être publiées, avec un statut « privée » pour les garder hors du mur.</li><li>Un espace privé protégé par mot de passe pour gérer les histoires reçues : compteurs, filtres par catégorie, statut, type (texte ou audio) et langue.</li></ul>
+                <h4>Résultat</h4>
+                <p>Le site est en ligne : <a href="https://unevieunehistoire.netlify.app/" target="_blank" rel="noopener">unevieunehistoire.netlify.app</a>. Il collecte des témoignages sans aucune donnée personnelle, ce qui respecte le principe de minimisation des données du RGPD.</p>
+              </div>
+            </div>
+            <h4>Captures et schémas</h4>
+            <div class="captures">
+              <figure class="photo" data-label="Capture 1"><img src="image/projets/projet-3/capture-1.png" alt="Capture d'écran 1 du projet A3"></figure>
+              <figure class="photo" data-label="Capture 2"><img src="image/projets/projet-3/capture-2.png" alt="Capture d'écran 2 du projet A3"></figure>
+              <figure class="photo" data-label="Schéma"><img src="image/projets/projet-3/schema.png" alt="Schéma du projet A3"></figure>
+            </div>
+            <a class="btn" href="https://unevieunehistoire.netlify.app/" target="_blank" rel="noopener">Voir le site</a>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================ VEILLE ============================ -->
+<!-- VEILLE MASQUÉE (sujet pas encore choisi) : pour l'afficher, supprime le mot « hidden » ci-dessous
+     et remets le lien du menu en haut (voir LISEZ-MOI.txt). -->
+<section class="section alt sec-veille" id="veille" hidden>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Veille technologique et juridique</p>
+      <h2>Ma veille</h2>
+    </header>
+
+    <div class="grid g2">
+      <article class="card accent reveal">
+        <h3>Sujet de veille</h3>
+        <p class="todo block">À COMPLÉTER : ton sujet et ta problématique (par exemple : « qu'est-ce qui change et qu'est-ce que ça change pour un technicien ? »).</p>
+        <h4>Ce que j'en retiens</h4>
+        <ul class="list">
+          <li><span class="todo">À COMPLÉTER : point 1</span></li>
+          <li><span class="todo">À COMPLÉTER : point 2</span></li>
+        </ul>
+      </article>
+
+      <article class="card accent reveal">
+        <h3>Mes outils de veille</h3>
+        <ul class="chips big">
+          <li>Feedly</li>
+          <li>ChatGPT</li>
+        </ul>
+        <p><span class="todo">À COMPLÉTER : comment tu les utilises (flux suivis, fréquence…)</span></p>
+      </article>
+    </div>
+
+    <h3 class="subhead reveal">Ma documentation et mes captures</h3>
+    <article class="card accent reveal">
+      <div class="card-head">
+        <div>
+          <h3>Documentation de veille</h3>
+          <p>Le document qui présente mon sujet, ma méthode et mes conclusions.</p>
+        </div>
+        <a class="btn" href="document/veille-documentation.pdf" data-file download>Télécharger la documentation (PDF)</a>
+      </div>
+      <h4>Captures de ma veille</h4>
+      <!-- Une capture = un bloc <figure>. Copie-colle un bloc pour en ajouter. -->
+      <div class="captures">
+        <figure class="photo" data-label="Capture Feedly (image/veille/feedly.png)"><img src="image/veille/feedly.png" alt="Capture de mon flux Feedly"></figure>
+        <figure class="photo" data-label="Capture 2 (image/veille/capture-2.png)"><img src="image/veille/capture-2.png" alt="Capture 2 de ma veille"></figure>
+        <figure class="photo" data-label="Capture 3 (image/veille/capture-3.png)"><img src="image/veille/capture-3.png" alt="Capture 3 de ma veille"></figure>
+      </div>
+    </article>
+
+    <h3 class="subhead reveal">Mes sources</h3>
+    <ul class="sources reveal">
+      <!-- MODÈLE D'UNE SOURCE : copie le <li> pour en ajouter -->
+      <li>
+        <time><span class="todo">date</span></time>
+        <div>
+          <a href="#veille" target="_blank" rel="noopener"><span class="todo">À COMPLÉTER : titre de la source</span></a>
+          <span><span class="todo">ce que la source t'apprend</span></span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ CERTIFICATIONS ============================ -->
+<section class="section sec-certifications" id="certifications">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Certifications</p>
+      <h2>Mes certifications</h2>
+    </header>
+
+    <div class="grid g2">
+
+      <article class="card accent reveal">
+        <figure class="photo logo" data-label="Badge SecNumAcadémie">
+          <img src="image/badge-secnumacademie.png" alt="Badge SecNumAcadémie">
+        </figure>
+        <p class="statut ok">Obtenue</p>
+        <h3>SecNumAcadémie</h3>
+        <p>MOOC de l'ANSSI sur les bases de la sécurité numérique.</p>
+        <p>Obtenue fin 2025.</p>
+        <a class="btn" href="document/certificat-secnumacademie.pdf" data-file download>Télécharger le certificat (PDF)</a>
+      </article>
+
+      <article class="card accent reveal">
+        <figure class="photo logo" data-label="Badge Cisco">
+          <img src="image/badge-cisco.png" alt="Badge Cisco">
+        </figure>
+        <p class="statut ok">Obtenue</p>
+        <h3>Cisco · cybersécurité</h3>
+        <p>Cours de cybersécurité Cisco, validé.</p>
+        <a class="btn" href="document/certificat-cisco.pdf" data-file download>Télécharger le certificat (PDF)</a>
+      </article>
+
+      <!-- MODÈLE D'UNE AUTRE CERTIFICATION : copie une <article> ci-dessus.
+           Statut : class="statut ok" (Obtenue) | "statut encours" (En cours) | "statut prevue" (Prévue) -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section class="section alt sec-contact" id="contact">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Me contacter</h2>
+    </header>
+    <div class="grid g2">
+      <a class="card contact-item reveal" href="mailto:selmachabane247@gmail.com">
+        <span class="k">E-mail</span>
+        <span>selmachabane247@gmail.com</span>
+      </a>
+      <a class="card contact-item reveal" href="https://www.linkedin.com/in/selma-chabane242007" target="_blank" rel="noopener">
+        <span class="k">LinkedIn</span>
+        <span>linkedin.com/in/selma-chabane242007</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="annee">2026</span> Selma CHABANE · BTS SIO option SISR · H3 Hitema</p>
+    <p><a href="#accueil">Retour en haut ↑</a></p>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Image agrandie">
+  <button type="button" class="close" aria-label="Fermer">×</button>
+  <img src="" alt="">
+</dialog>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<div id="progress" aria-hidden="true"></div>
+<div id="lueur" aria-hidden="true"></div>
+<a id="haut" href="#accueil" aria-label="Retour en haut">↑</a>
+<div id="chat" class="chat" data-nom="Gagazouu">
+  <div id="chat-bulle" class="chat-bulle" role="status" aria-live="polite" hidden>
+    <p id="chat-texte"></p>
+    <button type="button" id="chat-tais" class="chat-tais" aria-label="Ne plus afficher les messages du chat">×</button>
+  </div>
+  <button type="button" id="chat-bouton" class="chat-bouton" aria-label="Gagazouu, le chat du portfolio : clique pour lui parler">
+    <svg viewBox="0 0 130 150" width="100%" height="100%" aria-hidden="true" focusable="false">
+      <g class="c-queue"><path d="M92 130 C124 132 128 100 120 86" fill="none" stroke="#e8e8e8" stroke-width="13" stroke-linecap="round"/><path d="M92 130 C124 132 128 100 120 86" fill="none" stroke="#111" stroke-width="9.5" stroke-linecap="round"/></g>
+      <g class="c-corps">
+        <ellipse cx="62" cy="108" rx="34" ry="36" fill="#111" stroke="#e8e8e8" stroke-width="2"/>
+        <path d="M62 84 C48 92 44 120 50 142 L74 142 C80 120 76 92 62 84 Z" fill="#fff"/>
+        <ellipse cx="49" cy="141" rx="11.5" ry="7" fill="#fff" stroke="#bbb" stroke-width="1.2"/>
+        <ellipse cx="75" cy="141" rx="11.5" ry="7" fill="#fff" stroke="#bbb" stroke-width="1.2"/>
+      </g>
+      <g class="c-tete">
+        <path d="M28 54 L30 14 L56 34 Z" fill="#111" stroke="#e8e8e8" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M96 54 L94 14 L68 34 Z" fill="#111" stroke="#e8e8e8" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M35 44 L36 26 L49 36 Z" fill="#f2a9b8"/><path d="M89 44 L88 26 L75 36 Z" fill="#f2a9b8"/>
+        <ellipse cx="62" cy="58" rx="38" ry="31" fill="#111" stroke="#e8e8e8" stroke-width="2"/>
+        <path d="M62 28 C55 40 54 52 50 66 C48 80 56 90 62 90 C68 90 76 80 74 66 C70 52 69 40 62 28 Z" fill="#fff"/>
+        <ellipse cx="62" cy="76" rx="20" ry="14" fill="#fff"/>
+        <g class="c-oeil"><ellipse cx="45" cy="56" rx="9.5" ry="8.5" fill="#d2c25a"/><circle class="c-pupille" cx="45" cy="56" r="4.4" fill="#111"/><circle cx="47" cy="54" r="1.5" fill="#fff"/></g>
+        <g class="c-oeil"><ellipse cx="79" cy="56" rx="9.5" ry="8.5" fill="#d2c25a"/><circle class="c-pupille" cx="79" cy="56" r="4.4" fill="#111"/><circle cx="81" cy="54" r="1.5" fill="#fff"/></g>
+        <g class="c-dort" fill="none" stroke="#e8e8e8" stroke-width="3" stroke-linecap="round"><path d="M37 57 Q45 63 53 57"/><path d="M71 57 Q79 63 87 57"/></g>
+        <path d="M57 70 L67 70 L62 76 Z" fill="#e88ca0"/>
+        <path d="M62 76 L62 79 M62 79 Q57 83 53 80 M62 79 Q67 83 71 80" fill="none" stroke="#555" stroke-width="1.6" stroke-linecap="round"/>
+        <g stroke="#e8e8e8" stroke-width="1.5" stroke-linecap="round"><path d="M42 72 L18 67"/><path d="M42 77 L18 80"/><path d="M82 72 L106 67"/><path d="M82 77 L106 80"/></g>
+      </g>
+    </svg>
+  </button>
+  <section id="chat-panel" class="chat-panel" aria-label="Discuter avec Gagazouu" hidden>
+    <header class="chat-panel-tete">
+      <div><strong>Gagazouu</strong><small>Pose-moi une question sur Selma</small></div>
+      <button type="button" id="chat-ferme" class="chat-ferme" aria-label="Fermer la discussion">×</button>
+    </header>
+    <div id="chat-fil" class="chat-fil" aria-live="polite"></div>
+    <div id="chat-choix" class="chat-choix"></div>
+    <form id="chat-form" class="chat-form" autocomplete="off">
+      <input id="chat-saisie" type="text" maxlength="200" placeholder="Écris ta question…" aria-label="Ta question">
+      <button type="submit" aria-label="Envoyer">➤</button>
+    </form>
+  </section>
+  <span class="chat-nom" aria-hidden="true">Gagazouu</span>
+  <span class="chat-zzz" aria-hidden="true">z<small>z</small><b>Z</b></span>
+</div>
+
+
+<script defer src="script.js"></script>
+<script defer src="effets.js"></script>
+<script defer src="chat.js"></script>
+</body>
+</html>

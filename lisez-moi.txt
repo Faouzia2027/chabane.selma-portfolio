@@ -1,0 +1,279 @@
+PORTFOLIO DE SELMA CHABANE : GUIDE POUR LE REMPLIR
+===================================================
+
+1. CE QU'IL Y A DANS LE DOSSIER
+-------------------------------
+portfolio-selma/
+  index.html     la page du site (c'est là que tu écris tes textes)
+  style.css      les couleurs et la mise en page (tu n'as pas besoin d'y toucher)
+  script.js      menu, tableau E5, filtres (n'y touche pas)
+  effets.js      les effets animés : intro, particules, chiffres… (n'y touche pas)
+  chat.js        Gagazouu, le chat noir et blanc (tu peux changer ses phrases)
+  image/         tes photos, logos, badges, captures
+    projets/
+      projet-1/  les captures du projet A1
+      projet-2/  les captures du projet A2
+      projet-3/  les captures du projet A3
+  document/      les fichiers à télécharger (CV, tableau, certificats, PDF)
+
+Pour mettre le site en ligne, envoie TOUT le dossier chez ton hébergeur
+(index.html doit rester à la racine, avec les dossiers image et document à côté).
+
+
+2. TROUVER CE QUI RESTE À REMPLIR
+---------------------------------
+Ouvre index.html avec un éditeur (VS Code, Bloc-notes…).
+Fais Ctrl+F et cherche : À COMPLÉTER
+Sur le site, chaque zone à remplir apparaît en jaune hachuré.
+Remplace le texte (et seulement le texte) par le tien. Quand il n'y a plus de
+jaune sur le site, tout est rempli.
+
+Exemple :
+  <span class="todo">À COMPLÉTER : intitulé de ton poste</span>
+devient :
+  Technicienne support informatique
+(supprime aussi <span class="todo"> et </span> autour de ton texte, sinon la
+zone reste jaune).
+
+
+3. LES FICHIERS À DÉPOSER DANS document/
+----------------------------------------
+Dépose le fichier avec EXACTEMENT ce nom : le bouton s'active tout seul.
+Tant que le fichier n'existe pas, le bouton affiche « bientôt disponible ».
+
+  CV-Selma-Chabane.pdf                      ton CV (bouton de l'accueil)
+  Epreuve-E5-Tableau_de_synthese.xlsx       le tableau E5 (affiché sur la page ET téléchargeable)
+  E6-fiche-situation-1-reseau.pdf           fiche de situation 1 (Réseau)
+  E6-fiche-situation-2-systeme.pdf          fiche de situation 2 (Système)
+  projet-1-documentation.pdf                documentation du projet A1
+  projet-2-documentation.pdf                documentation du projet A2
+  projet-3-documentation.pdf                documentation du projet A3
+  veille-documentation.pdf                  documentation de ta veille
+  certificat-secnumacademie.pdf             certificat SecNumAcadémie
+  certificat-cisco.pdf                      certificat Cisco (quand tu l'auras)
+
+Si tu préfères d'autres noms, change-les aussi dans index.html
+(cherche href="document/…").
+
+Important pour le tableau E5 : il est lu directement dans le .xlsx. Si tu
+modifies ton Excel, remplace simplement le fichier. L'affichage sur le site est
+simplifié (pas de couleurs ni de cellules fusionnées exactes) ; le fichier
+téléchargé garde sa mise en forme.
+
+
+4. LES IMAGES À DÉPOSER DANS image/
+-----------------------------------
+Tant qu'une image manque, le site affiche un cadre vert avec son nom : tu vois
+exactement ce qu'il faut ajouter.
+
+  logo-dubernard.png          logo Dubernard (ancien fichier : 6.png)
+  logo-hitema.png             logo H3 Hitema (ancien fichier : 3.jpg)
+  logo-usthb.png              logo USTHB (ancien fichier : 1.jpg)
+  logo-lycee.png              logo du lycée (ancien fichier : 2.jpg)
+  organigramme-dubernard.png  organigramme de l'entreprise
+  badge-secnumacademie.png    badge SecNumAcadémie
+  badge-cisco.png             badge Cisco
+  veille/feedly.png, capture-2.png, capture-3.png   captures de ta veille
+                              (pour en ajouter : copie un bloc <figure> dans la
+                              section VEILLE et change le nom du fichier)
+  projets/projet-1/capture-1.png, capture-2.png, schema.png
+  projets/projet-2/capture-1.png, capture-2.png, schema.png
+  projets/projet-3/capture-1.png, capture-2.png, schema.png
+
+Les images peuvent être en .png ou .jpg : si ton fichier est en .jpg, change
+l'extension dans index.html (cherche le nom de l'image).
+Conseil : des images de moins de 500 Ko chargent plus vite sur téléphone.
+Un clic sur une capture de projet l'agrandit.
+
+
+5. AJOUTER, MODIFIER OU SUPPRIMER
+---------------------------------
+Ajouter un projet
+  Dans la section « ATELIERS PRO », copie un bloc <article class="projet" …>
+  jusqu'à </article> et colle-le juste en dessous. Change :
+    - le numéro (A4, A5…)
+    - data-type="pro" (professionnel) ou data-type="perso" (personnel)
+    - le texte du badge : <span class="badge pro">Professionnel</span>
+      ou <span class="badge perso">Personnel</span>
+    - le titre, le contexte, les outils, ce que tu as fait, le résultat
+    - les chemins des captures (image/projets/projet-4/…) et du PDF
+  Pense à créer le dossier image/projets/projet-4/.
+
+Ajouter un outil ou une étape dans une liste
+  Copie une ligne <li>…</li> et colle-la en dessous.
+
+Ajouter une certification
+  Copie une <article class="card accent reveal"> de la section CERTIFICATIONS.
+  Change la classe du statut :
+    statut ok        = Obtenue
+    statut encours   = En cours
+    statut prevue    = Prévue
+  Quand ta certification Cisco est obtenue : remplace "statut encours" par
+  "statut ok" et le texte « En cours » par « Obtenue ».
+
+Ajouter une source de veille
+  Dans la section VEILLE, copie le <li> du bloc « MODÈLE D'UNE SOURCE ».
+  Mets la date, le titre, le lien (href) et ce que tu en retiens.
+
+Supprimer la veille (si tu ne la gardes pas)
+  Supprime tout le bloc <section … id="veille"> jusqu'à </section>,
+  puis la ligne <li><a href="#veille">Veille</a></li> dans le menu en haut.
+  (Même principe pour n'importe quelle autre section.)
+
+Tes coordonnées (section CONTACT)
+  Change le texte ET le lien :
+    href="mailto:ton-email@exemple.fr"   devient   href="mailto:ton.vrai@email.fr"
+      href="https://www.linkedin.com/"     devient   l'adresse de ton profil
+
+
+6. CHANGER LES COULEURS
+-----------------------
+4 palettes sont prêtes. Dans index.html, tout en haut, la 2e ligne est :
+  <html lang="fr" data-theme="nuit">
+Remplace le mot entre guillemets par :
+  nuit        bleu nuit, indigo, orange-rouge et texte blanc (palette actuelle)
+  aubergine   violet profond, rose pêche, corail et doré
+  ocean       bleu nuit, turquoise, corail et jaune
+  foret       vert forêt, terracotta et sable
+  brun        l'ancienne palette brun et vert de verre
+Pour créer ta propre palette, ouvre style.css : en haut, chaque thème est un
+bloc de codes couleur (#xxxxxx) que tu peux modifier.
+
+
+7. À SAVOIR
+-----------
+- Pour tester sur ton ordinateur : double-clique sur index.html. Les boutons de
+  téléchargement restent actifs en local. Le tableau E5 ne s'affiche qu'une fois
+  le site en ligne (ou avec l'extension « Live Server » de VS Code), car le
+  navigateur bloque la lecture de fichiers en local.
+- En ligne, un bouton dont le fichier est absent est grisé automatiquement.
+- Le site utilise des polices Google Fonts et la bibliothèque SheetJS (pour lire
+  le tableau Excel), chargées depuis Internet.
+- Les informations sur Dubernard viennent de https://www.dubernard.fr/ :
+  relis-les et adapte-les si besoin. Les chiffres clés du site n'ont pas été
+  repris, car leur affichage n'était pas clair.
+
+
+8. LES EFFETS ANIMÉS (dans index.html)
+--------------------------------------
+Le site contient : un écran d'intro avec compteur et bouton « Entrer »
+(affiché une seule fois par visite), un titre qui apparaît lettre par lettre,
+une phrase qui se tape, des particules reliées qui réagissent à la souris,
+un halo qui suit le curseur, des cartes qui s'illuminent, des chiffres qui
+comptent, une frise du parcours qui se remplit, un ruban de mots-clés, une
+barre de progression en haut et un bouton « retour en haut ».
+Les visiteurs qui ont réduit les animations sur leur appareil voient le site
+sans mouvement (tout reste lisible).
+
+Modifier les phrases qui se tapent (accueil)
+  Cherche  data-phrases=  et change les phrases, séparées par le signe |
+  Exemple : data-phrases="Étudiante en BTS SIO option SISR|Technicienne réseaux|Passionnée de cybersécurité"
+
+Modifier le ruban de mots-clés
+  Cherche  class="ruban"  : chaque mot est un <span>…</span>. Ajoute, change
+  ou supprime des lignes.
+
+Modifier les chiffres clés
+  Cherche  data-count=  : le nombre est dans data-count="5" et le signe
+  après le chiffre (comme +) dans data-suffix="+". Change le texte à côté du
+  chiffre dans le <span>. Pour tout enlever : supprime le bloc class="stats".
+
+Enlever l'écran d'intro
+  Dans index.html supprime le bloc <div id="intro" …> jusqu'à son </div>
+  de fin, et dans le petit <script> tout en haut remplace
+  h.classList.add('intro-on') par h.classList.add('hero-go').
+  (Plus simple : dis-moi et je le fais.)
+
+9. CHANGER LA COULEUR DU TEXTE
+------------------------------
+Dans style.css, en haut, dans le bloc du thème utilisé (par ex. [data-theme="nuit"]) :
+  --ink     = couleur du texte principal
+  --muted   = couleur du texte secondaire (descriptions, dates)
+  --heading = couleur des titres
+  --mustard = couleur des petites étiquettes orange (FORMATION, ÉCOLE…)
+Remplace le code (#ffffff = blanc) par la couleur voulue.
+
+10. LE CHAT
+-----------
+Un petit chat orange suit la souris (ou le doigt sur téléphone), s'endort
+quand tu ne bouges plus, et le curseur est une patte de chat. Le bouton 🐱 en
+bas à gauche permet de le cacher (le choix est retenu).
+Pour l'enlever complètement : supprime le bloc « Chat qui suit la souris »
+tout en bas de effets.js.
+Pour changer sa couleur : dans effets.js, remplace #ff9d3d (corps) et
+#e07a1f (rayures et pattes sombres).
+
+10. MOCHI, LE CHAT NOIR ET BLANC
+--------------------------------
+Gagazouu est en bas à gauche : ses yeux suivent la souris, il cligne des yeux,
+remue la queue, s'endort si on ne bouge pas, et il commente chaque section.
+Un clic sur lui = il saute et dit une phrase. Le petit × de sa bulle lui dit
+de se taire (jusqu'à ce qu'on clique de nouveau sur lui).
+Changer ses phrases : ouvre chat.js, tout en haut les phrases sont entre
+guillemets (bienvenue, une phrase par section, phrases du clic).
+Changer son nom : dans index.html, cherche data-nom="Gagazouu" et le texte
+« Je suis Gagazouu » dans chat.js.
+L'enlever : dans index.html, supprime le bloc <div id="chat" …> jusqu'à son
+</div> de fin et la ligne <script defer src="chat.js"></script>.
+
+11. REMETTRE LA VEILLE
+----------------------
+La section Veille est masquée pour l'instant. Pour l'afficher :
+  1. Dans index.html, cherche  id="veille" hidden  et supprime le mot hidden.
+  2. Dans le menu en haut, remplace  <!-- <li><a href="#veille">Veille</a></li> -->
+     par  <li><a href="#veille">Veille</a></li>
+
+12. LE CHATBOT DE GAGAZOUU
+--------------------------
+Un clic sur le chat ouvre une discussion : les visiteurs choisissent un sujet
+(formation, entreprise, projets, certifications, contact…) ou écrivent une
+question. Si la question parle de contact, ou si le chat ne sait pas répondre,
+il propose d'écrire un e-mail à Selma (message pré-rempli) ou d'aller sur LinkedIn.
+Ce n'est PAS une vraie intelligence artificielle : ce sont des réponses
+préparées, gratuites et sans serveur. Une vraie IA demanderait un serveur et
+une clé payante, ce qui ne marche pas sur un site simple.
+
+Modifier ou ajouter des réponses : ouvre chat.js et cherche  REPONSES.
+Chaque réponse a : choix (le bouton), mots (les mots à repérer dans la question,
+sans accents, en minuscules), texte (la réponse) et lien (bouton vers une section).
+Copie un bloc { ... } entre accolades, sépare-les par une virgule, et change-le.
+Quand tu remplis une nouvelle partie du site (E6, veille…), pense à mettre à jour
+la réponse correspondante.
+Changer l'e-mail ou LinkedIn du chat : cherche  EMAIL  et  LINKEDIN  dans chat.js.
+
+13. GAGAZOUU ACTIF ET DRÔLE
+---------------------------
+Toutes les 18 à 32 secondes, Gagazouu fait quelque chose au hasard : une blague,
+un tour sur lui-même, un saut, la tête penchée ou une petite balade en bas de
+l'écran. Il ronronne (petits cœurs) quand on passe la souris dessus, dit « ça
+chatouille » si on clique trop vite, et commente un défilement très rapide.
+Changer ses blagues : ouvre chat.js et cherche  BLAGUES.
+Changer la fréquence : cherche  18000 + Math.random() * 14000  (en millisecondes).
+Les animations sont coupées pour les visiteurs qui ont réduit les animations.
+
+14. LES PREUVES DU STAGE (documents, captures, vidéos)
+------------------------------------------------------
+Dans la section ENTREPRISE, la case « Preuves de mon stage » contient :
+  - des documents à télécharger (dossier document/preuves-stage/)
+  - des captures (dossier image/preuves-stage/) : un clic les agrandit
+  - des vidéos (dossier video/)
+Ajouter une capture : mets l'image dans image/preuves-stage/, puis dans
+index.html cherche  class="preuve-item"  , copie un bloc et change le nom de
+l'image, le texte alternatif et la légende.
+Ajouter une vidéo : mets ton fichier .mp4 dans le dossier video/ (nomme-le
+video-1.mp4, video-2.mp4…), puis change le titre « À COMPLÉTER » sous la vidéo.
+Pour une 3e vidéo, copie un bloc  <div class="preuve-item">  de la partie Vidéos.
+Conseil : garde les vidéos courtes et légères (moins de 50 Mo, format .mp4 en
+H.264). Pour de longues vidéos, mets-les sur YouTube (en « non répertoriée ») et
+mets un lien à la place.
+Pense à flouter ou masquer les noms de collègues, de clients et les données
+personnelles avant de publier une capture.
+
+15. Preuves de mon alternance
+- Dossiers : image/preuves-alternance/ (captures, noms masqués) et document/preuves-alternance/ (2 PDF).
+- Bloc « Preuves de mon alternance » dans la section Entreprise, juste sous celui du stage.
+- Gagazouu a été redessiné d'après la photo (chat noir et blanc, museau blanc, nez rose, yeux dorés).
+
+16. Projet RGPD (A1)
+- Captures : image/projets/projet-1/ ; documents : document/projet-1/ (3 PDF).
+- Le texte « Ce que j'ai fait » est dans index.html, projet A1 : modifie-le quand le projet avance.
